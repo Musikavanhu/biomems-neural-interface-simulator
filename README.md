@@ -28,7 +28,7 @@ This framework sequentially passes data through five biophysical and computation
 
 ```bash
 # Clone and set up
-git clone https://github.com/yourusername/biomems-neural-interface-simulator.git
+git clone https://github.com/Musikavanhu/biomems-neural-interface-simulator.git
 cd biomems-neural-interface-simulator
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
@@ -40,11 +40,17 @@ python -m src.data_ingestion.mock_stream
 python -m src.physics.mechanics
 ```
 
-## Why This Exists
+## Motivation
 
-This project bridges the gap between entry-level semiconductor technician roles and senior neurotechnology engineering positions. Each subsystem maps to specific competencies required across a 7-year career trajectory: TI/Coherent fab tech → Precision BioMEMS assembly → Neuralink Austin systems engineering.
+This project demonstrates the intersection of physical microfabrication and computational signal processing — the two competencies that define modern neurotechnology engineering. Each subsystem maps to a real engineering discipline:
 
-Built as a portfolio artifact for the Workforce Innovation and Opportunity Act (WIOA) — proving that academic pursuit of an AS in Biology / Biotechnology directly ties to North Central Texas semiconductor and BioMEMS target occupations.
+- **Solid Mechanics** → Material science & cleanroom tolerance analysis (semiconductor fabrication)
+- **Electrochemical Degradation** → Biocompatible surface processes & impedance characterization (BioMEMS assembly)
+- **Microfluidics** → Closed-loop therapeutic delivery & particle dynamics (advanced BioMEMS)
+- **Data Ingestion** → High-bandwidth ETL pipelines & cloud-native data warehousing (data engineering)
+- **Spike Sorting** → Real-time machine learning & edge-compute signal processing (systems architecture)
+
+The closed-loop design — where physical degradation propagates through to software decoding failure — mirrors the architecture of production Brain-Machine Interfaces. Use this as a learning platform, a teaching tool, or a foundation for your own neuro-informatics research.
 
 ## Project Structure
 
