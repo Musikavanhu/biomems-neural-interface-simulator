@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "biomems-neural-sim"
+version = "0.1.0"
+description = "Closed-loop biophysical and computational simulator for 3D microelectrode arrays"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Tino Musikavanhu"},
+]
+keywords = [
+    "neurotechnology", "BioMEMS", "neural-interface", "spike-sorting",
+    "electrochemistry", "microfluidics", "BCI", "triangulation",
+]
+
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "pandas>=2.0",
+    "matplotlib>=3.7",
+    "pyyaml>=6.0",
+    "brainflow>=2.0",
+    "spikeinterface>=0.97",
+    "pyeis>=0.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "mypy>=1.5",
+    "ruff>=0.1",
+    "types-PyYAML>=6.0",
+    "pandas-stubs>=2.0",
+]
+allen = [
+    "allensdk>=2.5",
+    "pynwb>=2.4",
+]
+microfluidics = [
+    "dmf>=0.1",
+]
+
+[project.scripts]
+biomems-stream = "src.data_ingestion.mock_stream:main"
+biomems-mechanics = "src.physics.mechanics:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
